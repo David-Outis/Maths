@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Drillhouse — Mental Math Practice</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0E1512">
+<meta name="theme-color" content="#10131B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,19 +17,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0E1512;
-    --panel:#141D19;
-    --panel-raised:#1A2521;
-    --grid-line: rgba(120,180,150,0.09);
-    --grid-line-strong: rgba(120,180,150,0.16);
-    --chalk:#EDEFE6;
-    --chalk-dim:#9FB0A6;
-    --lime:#C9F26C;
-    --lime-dim: rgba(201,242,108,0.15);
-    --coral:#FF6B5E;
-    --coral-dim: rgba(255,107,94,0.15);
-    --amber:#F2B705;
-    --lcd-bg:#0A100D;
+    --ink:#10131B;
+    --panel:#171B26;
+    --panel-raised:#1F2431;
+    --grid-line: rgba(148,163,184,0.07);
+    --grid-line-strong: rgba(148,163,184,0.16);
+    --chalk:#F1F3F9;
+    --chalk-dim:#8B93A8;
+    --lime:#5EEAD4;
+    --lime-dim: rgba(94,234,212,0.14);
+    --coral:#FB7185;
+    --coral-dim: rgba(251,113,133,0.14);
+    --amber:#FBBF24;
+    --lcd-bg:#0B0D13;
     --radius: 14px;
     --serif-num: 'Space Mono', monospace;
     --head: 'Barlow Condensed', sans-serif;
@@ -129,13 +129,16 @@
     background: var(--panel-raised);
     border:1px solid var(--grid-line-strong);
     border-radius:8px;
-    padding: 8px 6px;
-    text-align:center;
+    padding: 10px 10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
     font-family: var(--serif-num);
   }
-  .ref-cell .n{ color: var(--chalk-dim); font-size:11px; display:block; }
-  .ref-cell .v{ color: var(--lime); font-size: clamp(13px,2.6vw,16px); font-weight:700; display:block; margin-top:2px; }
-  .ref-cell.prime-cell{ padding:8px 4px; font-size: clamp(12px,2.4vw,14px); color:var(--chalk); }
+  .ref-cell .n{ color: var(--chalk-dim); font-size: clamp(13px,2.4vw,15px); }
+  .ref-cell .v{ color: var(--lime); font-size: clamp(13px,2.4vw,15px); font-weight:700; }
+  .ref-cell.prime-cell{ justify-content:center; padding:8px 4px; font-size: clamp(12px,2.4vw,14px); color:var(--chalk); }
   .table-scroll{ overflow-x:auto; border:1px solid var(--grid-line-strong); border-radius:10px; }
   table.ref-table{
     border-collapse:collapse;

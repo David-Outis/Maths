@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Drillhouse — Mental Math Practice</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#10131B">
+<meta name="theme-color" content="#F4F1EA">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,33 +14,32 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#10131B;
-    --panel:#171B26;
-    --panel-raised:#1F2431;
-    --grid-line: rgba(148,163,184,0.07);
-    --grid-line-strong: rgba(148,163,184,0.16);
-    --chalk:#F1F3F9;
-    --chalk-dim:#8B93A8;
-    --lime:#5EEAD4;
-    --lime-dim: rgba(94,234,212,0.14);
-    --coral:#FB7185;
-    --coral-dim: rgba(251,113,133,0.14);
-    --amber:#FBBF24;
-    --lcd-bg:#0B0D13;
+    --ink:#F4F1EA;
+    --panel:#FFFFFF;
+    --panel-raised:#FBF8F2;
+    --grid-line: rgba(60,50,40,0.05);
+    --grid-line-strong: rgba(60,50,40,0.13);
+    --chalk:#2B2724;
+    --chalk-dim:#8A8178;
+    --lime:#D97757;
+    --lime-dim: rgba(217,119,87,0.14);
+    --coral:#B23A2E;
+    --coral-dim: rgba(178,58,46,0.12);
+    --amber:#A6702B;
+    --lcd-bg:#2B2724;
+    --on-accent:#FBF3EC;
     --radius: 14px;
     --serif-num: 'Space Mono', monospace;
-    --head: 'Barlow Condensed', sans-serif;
+    --head: 'Inter', sans-serif;
+    --display: 'Fraunces', serif;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
-    background:
-      linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 34px 34px,
-      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 34px 34px,
-      var(--ink);
+    background: var(--ink);
     color:var(--chalk);
     font-family: var(--head);
     min-height:100vh;
@@ -62,10 +61,10 @@
     display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;
   }
   .brand{
-    font-family: var(--serif-num);
-    font-weight:700;
+    font-family: var(--display);
+    font-weight:600;
     letter-spacing:-0.5px;
-    font-size: clamp(28px, 6vw, 44px);
+    font-size: clamp(28px, 6vw, 46px);
     color: var(--chalk);
     display:flex; align-items:center; gap:10px;
   }
@@ -113,7 +112,7 @@
     padding: 12px; border-radius:10px; cursor:pointer;
   }
   .tab-btn.active{
-    background: var(--lime); color: var(--ink); border-color: var(--lime);
+    background: var(--lime); color: var(--on-accent); border-color: var(--lime);
   }
   #studyView{ display:none; }
 
@@ -230,7 +229,7 @@
     content:"";
     position:absolute; left:5px; top:2px;
     width:4px; height:8px;
-    border: solid var(--ink);
+    border: solid var(--on-accent);
     border-width: 0 2px 2px 0;
     transform: rotate(40deg);
   }
@@ -252,11 +251,11 @@
     cursor:pointer; border-right:1px solid var(--grid-line-strong);
   }
   .segmented button:last-child{ border-right:none; }
-  .segmented button.active{ background:var(--lime); color:var(--ink); font-weight:700; }
+  .segmented button.active{ background:var(--lime); color:var(--on-accent); font-weight:700; }
 
   .start-btn{
     display:block; width:100%; margin-top:22px;
-    background: var(--lime); color: var(--ink);
+    background: var(--lime); color: var(--on-accent);
     border:none; border-radius:10px;
     font-family: var(--head); font-weight:800; text-transform:uppercase; letter-spacing:1px;
     font-size: clamp(15px,3vw,18px);
@@ -289,7 +288,7 @@
     color: var(--chalk); font-size: clamp(18px,4vw,24px);
   }
   .pause-overlay button{
-    background: var(--lime); color: var(--ink); border:none; border-radius:10px;
+    background: var(--lime); color: var(--on-accent); border:none; border-radius:10px;
     padding: 12px 28px; font-family:var(--head); font-weight:800; text-transform:uppercase;
     letter-spacing:1px; cursor:pointer; font-size:14px;
   }
@@ -358,7 +357,7 @@
   }
   .answer-row input:focus{ border-color: var(--lime); }
   .answer-row button{
-    background: var(--lime); color: var(--ink); border:none; border-radius:10px;
+    background: var(--lime); color: var(--on-accent); border:none; border-radius:10px;
     padding: 12px 26px; font-family:var(--head); font-weight:800; text-transform:uppercase;
     letter-spacing:1px; cursor:pointer; font-size:15px;
   }

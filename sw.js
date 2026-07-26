@@ -1,4 +1,4 @@
-const CACHE_NAME = "drillhouse-v2";
+const CACHE_NAME = "drillhouse-v3";
 const ASSETS = [
   "./",
   "./index.html",

@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#F4F1EA;
@@ -32,7 +32,7 @@
     --lcd-bg:#2B2724;
     --on-accent:#FBF3EC;
     --radius: 14px;
-    --serif-num: 'Space Mono', monospace;
+    --serif-num: 'Roboto Mono', monospace;
     --head: 'Inter', sans-serif;
     --display: 'Fraunces', serif;
   }
@@ -234,6 +234,18 @@
     transform: rotate(40deg);
   }
 
+  .range-input{
+    background: var(--panel-raised);
+    border: 1px solid var(--grid-line-strong);
+    border-radius:8px;
+    color: var(--chalk);
+    font-family: var(--serif-num);
+    font-size:15px;
+    padding:8px 10px;
+    width:90px;
+    outline:none;
+  }
+  .range-input:focus{ border-color: var(--lime); }
   .row-controls{
     display:flex; gap:24px; flex-wrap:wrap; margin-top:18px;
   }
@@ -483,6 +495,24 @@
           </div>
         </div>
       </div>
+      <div class="row-controls" id="rangeControls" style="margin-top:22px;">
+        <div class="control-group" id="rangeSquares" style="display:none;">
+          <label>Squares — up to</label>
+          <input type="number" class="range-input" id="rangeSquaresInput" min="2" max="50" value="20">
+        </div>
+        <div class="control-group" id="rangeCubes" style="display:none;">
+          <label>Cubes — up to</label>
+          <input type="number" class="range-input" id="rangeCubesInput" min="2" max="30" value="13">
+        </div>
+        <div class="control-group" id="rangeTables" style="display:none;">
+          <label>Times table — up to</label>
+          <input type="number" class="range-input" id="rangeTablesInput" min="2" max="25" value="15">
+        </div>
+        <div class="control-group" id="rangePrimes" style="display:none;">
+          <label>Primes — check up to</label>
+          <input type="number" class="range-input" id="rangePrimesInput" min="10" max="1000" value="300">
+        </div>
+      </div>
       <button class="start-btn" id="startBtn">Start test</button>
       <div class="hint" id="hint">Pick at least one topic to begin.</div>
     </div>
@@ -521,15 +551,15 @@
   <!-- STUDY -->
   <div id="studyView">
     <div class="panel">
-      <h2>Squares · 1 to 30</h2>
+      <h2>Squares · 1 to 50</h2>
       <div class="ref-grid" id="squaresGrid"></div>
     </div>
     <div class="panel">
-      <h2>Cubes · 1 to 20</h2>
+      <h2>Cubes · 1 to 30</h2>
       <div class="ref-grid" id="cubesGrid"></div>
     </div>
     <div class="panel">
-      <h2>Times table · 1–20 × 1–20</h2>
+      <h2>Times table · 1–25 × 1–25</h2>
       <div class="table-scroll">
         <table class="ref-table" id="timesTable"></table>
       </div>
@@ -540,6 +570,7 @@
     </div>
     <div class="panel">
       <h2>Primes up to 1000</h2>
+      <div class="ref-grid" id="primeCountsGrid" style="margin-bottom:16px;"></div>
       <p class="tagline" style="margin:0 0 12px;" id="primeCount"></p>
       <div class="ref-grid ref-grid-primes" id="primesGrid"></div>
     </div>

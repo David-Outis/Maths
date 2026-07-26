@@ -240,9 +240,22 @@ Object.entries(TOPICS).forEach(([key, t]) => {
     if (input.checked) state.selectedTopics.add(key);
     else state.selectedTopics.delete(key);
     document.getElementById("hint").style.display = "none";
+    updateRangeControlsVisibility();
   });
   topicGrid.appendChild(chip);
 });
+
+const RANGE_ROW_BY_TOPIC = {
+  squares: "rangeSquares",
+  cubes: "rangeCubes",
+  tables: "rangeTables",
+  primes: "rangePrimes"
+};
+function updateRangeControlsVisibility() {
+  Object.entries(RANGE_ROW_BY_TOPIC).forEach(([topic, rowId]) => {
+    document.getElementById(rowId).style.display = state.selectedTopics.has(topic) ? "block" : "none";
+  });
+}
 
 function setupSegmented(id, stateKey, isNumber = true) {
   const seg = document.getElementById(id);
@@ -286,15 +299,34 @@ const setupView = document.getElementById("setupView");
 const quizView = document.getElementById("quizView");
 const resultsView = document.getElementById("resultsView");
 
+function getRangeOverrides() {
+  const clamp = (v, lo, hi, fallback) => {
+    const n = Number(v);
+    if (isNaN(n)) return fallback;
+    return Math.min(hi, Math.max(lo, Math.round(n)));
+  };
+  const squaresMax = clamp(document.getElementById("rangeSquaresInput").value, 2, 50, 20);
+  const cubesMax = clamp(document.getElementById("rangeCubesInput").value, 2, 30, 13);
+  const tablesMax = clamp(document.getElementById("rangeTablesInput").value, 2, 25, 15);
+  const primesMax = clamp(document.getElementById("rangePrimesInput").value, 10, 1000, 300);
+  return {
+    squares: [2, squaresMax],
+    cubes: [2, cubesMax],
+    tables: [1, tablesMax],
+    primes: [2, primesMax]
+  };
+}
+
 function buildQuestionSet() {
   const usedKeysByTopic = {};
   const topics = Array.from(state.selectedTopics);
   topics.forEach(t => usedKeysByTopic[t] = new Set());
+  const overrides = getRangeOverrides();
   const qs = [];
   for (let i = 0; i < state.count; i++) {
     const chosenTopic = topics[Math.floor(Math.random() * topics.length)];
     const topicDef = TOPICS[chosenTopic];
-    const rangeOrLevel = topicDef.ranges[state.difficulty];
+    const rangeOrLevel = overrides[chosenTopic] || topicDef.ranges[state.difficulty];
     const q = topicDef.gen(rangeOrLevel, usedKeysByTopic[chosenTopic]);
     q.topic = chosenTopic;
     q.topicLabel = topicDef.label;
@@ -537,7 +569,7 @@ tabStudy.addEventListener("click", () => {
 function buildSquaresRef() {
   const grid = document.getElementById("squaresGrid");
   let html = "";
-  for (let n = 1; n <= 30; n++) {
+  for (let n = 1; n <= 50; n++) {
     html += `<div class="ref-cell"><span class="n">${n}²</span><span class="v">${n * n}</span></div>`;
   }
   grid.innerHTML = html;
@@ -546,7 +578,7 @@ function buildSquaresRef() {
 function buildCubesRef() {
   const grid = document.getElementById("cubesGrid");
   let html = "";
-  for (let n = 1; n <= 20; n++) {
+  for (let n = 1; n <= 30; n++) {
     html += `<div class="ref-cell"><span class="n">${n}³</span><span class="v">${n * n * n}</span></div>`;
   }
   grid.innerHTML = html;
@@ -555,11 +587,11 @@ function buildCubesRef() {
 function buildTimesTableRef() {
   const table = document.getElementById("timesTable");
   let html = "<thead><tr><th>×</th>";
-  for (let c = 1; c <= 20; c++) html += `<th>${c}</th>`;
+  for (let c = 1; c <= 25; c++) html += `<th>${c}</th>`;
   html += "</tr></thead><tbody>";
-  for (let r = 1; r <= 20; r++) {
+  for (let r = 1; r <= 25; r++) {
     html += `<tr><th>${r}</th>`;
-    for (let c = 1; c <= 20; c++) {
+    for (let c = 1; c <= 25; c++) {
       html += `<td>${r * c}</td>`;
     }
     html += "</tr>";
@@ -608,6 +640,13 @@ function buildPrimesRef() {
   for (let i = 2; i <= limit; i++) if (sieve[i]) primes.push(i);
   document.getElementById("primeCount").textContent = `${primes.length} primes between 2 and ${limit}.`;
   grid.innerHTML = primes.map(p => `<div class="ref-cell prime-cell">${p}</div>`).join("");
+
+  const thresholds = [10, 50, 100, 200, 300, 500, 700, 1000];
+  const countsGrid = document.getElementById("primeCountsGrid");
+  countsGrid.innerHTML = thresholds.map(t => {
+    const c = primes.filter(p => p <= t).length;
+    return `<div class="ref-cell"><span class="n">≤ ${t}</span><span class="v">${c}</span></div>`;
+  }).join("");
 }
 
 buildSquaresRef();

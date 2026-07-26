@@ -3,7 +3,7 @@
 A single-page site for practicing squares, cubes, percentages, primes,
 fraction simplification, times tables, and mixed speed calc — plus a
 Study tab with reference tables. Pure HTML/CSS/JS, installable as an app
-on Android via PWA support.
+on Android via PWA support
 
 ## Files in this folder
 - `index.html` — the whole app shell
